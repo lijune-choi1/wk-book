@@ -1,0 +1,68 @@
+.cosmic {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  background: #070707;
+}
+
+.cosmic.is-active {
+  opacity: 1;
+}
+
+.cosmic__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cosmic__caption {
+  position: absolute;
+  left: 50%;
+  top: clamp(4.8rem, 10vh, 6rem);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  width: min(16rem, 70vw);
+  text-align: center;
+}
+
+.cosmic__epoch {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 240, 235, 0.72);
+  animation: epochIn 0.6s ease both;
+}
+
+.cosmic__bar {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.cosmic__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #9ec9ff, #ffd4a8, #f2f0eb);
+  transition: width 0.2s linear;
+}
+
+@keyframes epochIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
